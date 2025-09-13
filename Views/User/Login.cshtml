@@ -1,0 +1,34 @@
+﻿@model IEnumerable<User>
+
+@{
+    Layout = "~/Views/Shared/_MyLayout3.cshtml";
+}
+
+<div class="d-flex justify-content-center">
+    <h1 class="text-success">Login Portal</h1>
+</div>
+
+<div class="card-body">
+<form asp-action="Login" method="post">
+    <div asp-validation-summary="All" class="text-danget"></div>
+    <div class="form-group">
+        <label>Email</label>
+        <input name="email" type="email" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>password</label>
+        <input name="password" type="password" class="form-control" />
+    </div>
+        <div class="form-group text-center">
+            <button type="submit" class="btn btn-success">Login</button>
+        </div>
+</form>
+<div class="text-center mt-3">
+    <p>You do not have an account? <a asp-action="Register">Register here</a> </p>
+</div>
+</div>
+@if (ViewBag.Error != null)
+{
+    <p style="color:red" class="text-danger">@ViewBag.Error</p>
+}

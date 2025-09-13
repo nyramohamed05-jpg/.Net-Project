@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Product>
+
+@{
+    Layout = "~/Views/Shared/_MyLayout3.cshtml";
+}
+
+<div class="d-flex justify-content-center">
+    <h1 class="text-success">Products</h1>
+</div>
+
+
+
+<table border="1"cellpadding="5" class="table text-center">
+    <thead>
+        <tr>
+            <th scope="col">@Html.DisplayNameFor(p => p.ProductId)</th>
+            <th scope="col">@Html.DisplayNameFor(p => p.Titel)</th>
+            <th scope="col">@Html.DisplayNameFor(p => p.Price)</th>
+            <th scope="col">@Html.DisplayNameFor(p => p.Quantity)</th>
+            <th scope="col">@Html.DisplayNameFor(p => p.Description)</th>
+            <th scope="col">@Html.DisplayNameFor(p => p.Category)</th>
+            <th scope="col" colspan="3">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td scope="col">@item.ProductId</td>
+                <td scope="col">@item.Titel</td>
+                <td scope="col">@item.Price</td>
+                <td scope="col">@item.Quantity</td>
+                <td scope="col">@item.Description</td>
+                <td scope="col">@item.Category</td>
+                 <td scope="col">
+                    <a asp-controller="Product" asp-action="Details" asp-route-Id="@item.ProductId" class="btn btn-primary">View</a>
+                </td>
+                <td scope="col">
+                    <a asp-controller="Product" asp-action="Edit" asp-route-Id="@item.ProductId" class="btn btn-secondary">Edit</a>
+                </td>
+                <td scope="col">
+                    <a asp-controller="Product" asp-action="Delete" asp-route-Id="@item.ProductId" class="btn btn-danger" onclick="return confirm('Are you sure delete @item.Titel');">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+            <a asp-controller="Product" asp-action="Create" class="btn btn-success">Add New Prodect</a>
+    </tfoot>
+</table>
+
